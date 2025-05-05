@@ -6,11 +6,51 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 23:18:56 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/05 23:39:18 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/06 00:23:24 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosopher.h"
+
+void init_philo(t_phil *phil, t_fork **forks, t_params *params, int cur)
+{
+	phil->params = params;
+	phil->pos = cur;
+	phil->last_meal = 0;
+	phil->meal_count = 0;
+	phil->r_fork = &((*forks)[cur]);
+	phil->r_taken = 0;
+	phil->l_taken = 0;
+	if (cur == params->num - 1)
+		phil->l_fork = &((*forks)[0]);
+	else
+		phil->l_fork = &((*forks)[cur + 1]);
+	phil->l_fork->used = 0;
+	pthread_mutex_init(&(phil->m_last_meal), NULL);
+	pthread_mutex_init(&(phil->l_fork->lock), NULL);
+}
+
+int create_philos(t_phil **philos, t_fork **forks, t_params *params)
+{
+	int cur;
+
+	*philos = malloc(sizeof(t_phil) * params->num);
+	if (!*philos)
+		return (0);
+	*forks = malloc(sizeof(t_fork) * params->num);
+	if (!*fork)
+	{
+		free(*philos);
+		return (0);
+	}
+	cur = 0;
+	while (cur < params->num)
+	{
+		init_philo(&(*philos)[cur], forks, params, cur);
+		cur++;
+	}
+	return (1);
+}
 
 int init_params(t_params *params, int argc, char **argv)
 {
