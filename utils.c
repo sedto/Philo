@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:39:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/07 14:46:26 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/08 08:31:02 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,3 +19,4 @@ long	get_timestamp(void)
 	gettimeofday(&tv, NULL);
 	return(tv.tv_sec * 1000 + tv.tv_usec / 1000);
 }
+// add ft_atoi
