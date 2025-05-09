@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:25:25 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/08 23:33:27 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/08 23:48:45 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int create_threads(t_phil **philos, t_params *params)
 			i++;
 	}
 	if (pthread_create(&(params->death_thread), NULL,
-        check_philo_death, philos))
+        check_philos_death, philos))
 		return (0);
 	return (1);
 }

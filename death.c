@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/08 23:32:06 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/08 23:33:02 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/08 23:48:43 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,27 @@ int	check_philo_death(t_phil *phil, long cur_time)
 		dead = 1;
 	}
 	return (dead);
+}
+void	*check_philos_death(void *arg)
+{
+	t_params	*params;
+	t_phil		**philos;
+	long		cur_time;
+	int			cur;
+
+	philos = (t_phil **)arg;
+	params = philos[0]->params;
+	while (1)
+	{
+		cur = 0;
+		cur_time = get_timestamp() - params->start_time;
+		while (cur < params->num)
+		{
+			if (check_philo_death(&(*philos)[cur], cur_time))
+				return (NULL);
+			cur++;
+		}
+		ft_usleep(1);
+	}
+	return (NULL);
 }
