@@ -1,2 +1,0 @@
-Faire la fonction usleep
-Voir la partie inferieur de philo_life

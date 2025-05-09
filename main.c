@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 22:16:34 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/08 23:33:04 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/09 17:11:34 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,7 @@ int main(int argc, char **argv)
 		return (EXIT_FAILURE);
 	if (!create_threads(&philos, &params))
 		return_code = stop_threads(&philos[0]);
+	if (!wait_threads(&philos, &params))
+		return (free_all(philos, forks, EXIT_FAILURE));
+	return (free_all(philos, forks, return_code));
 }

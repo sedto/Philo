@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 22:16:22 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/08 23:33:06 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/09 17:10:56 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,4 +55,26 @@ typedef struct s_phil
 	int				l_taken;
 	t_params		*params;
 }	t_phil;
+
+// death.c
+int		is_dead(t_phil *phil);
+void	*check_philos_death(void *arg);
+// forks.c
+void	take_fork(char fork_name, t_phil *phil);
+void	release_fork(char fork_name, t_phil *phil);
+void	release_forks_and_sleep(t_phil *phil);
+// init.c
+int		create_philos(t_phil **philos, t_fork **forks, t_params	*params);
+int		init_params(t_params *params, int argc, char **argv);
+// main.c
+void	*philo_life(void *arg);
+// threads.c
+int		create_threads(t_phil **philos, t_params *params);
+int		wait_threads(t_phil **philos, t_params *params);
+int		stop_threads(t_phil *phil);
+// utils.c
+void	ft_usleep(long int time_in_ms);
+void	write_state(char *str, t_phil *phil);
+int		ft_atoi(const char *str);
+long	get_timestamp(void);
 #endif

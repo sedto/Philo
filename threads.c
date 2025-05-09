@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:25:25 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/08 23:48:45 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/09 17:10:16 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,28 @@ int create_threads(t_phil **philos, t_params *params)
         check_philos_death, philos))
 		return (0);
 	return (1);
+}
+int	wait_threads(t_phil **philos, t_params *params)
+{
+	int	cur;
+	int	return_code;
+
+	cur = 0;
+	return_code = 1;
+	while (cur < params->num)
+	{
+		if (pthread_join((*philos)[cur].thread, NULL))
+			return_code = 0;
+		cur++;
+	}
+	return (return_code);
+}
+int	stop_threads(t_phil *phil)
+{
+	pthread_mutex_lock(&(phil->params->m_is_dead));
+	phil->params->is_dead = 1;
+	pthread_mutex_unlock(&(phil->params->m_is_dead));
+	return (EXIT_FAILURE);
 }
 void *philo_life(void *arg)
 {

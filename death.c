@@ -6,11 +6,20 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/08 23:32:06 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/08 23:48:43 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/09 16:04:27 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosopher.h"
+
+int is_dead(t_phil *phil)
+{
+	int alive;
+
+	phtread_mutex_lock(&(phil->params->m_is_dead));
+	alive = phil->params->is_dead;
+	phtread_mutex_unlock(&(phil->params->m_is_dead));
+}
 
 int	check_philo_death(t_phil *phil, long cur_time)
 {
