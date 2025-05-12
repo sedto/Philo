@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 15:06:16 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/10 16:27:58 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/12 11:20:46 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	take_fork(char fork_name, t_phil *phil)
 			*taken = 1;
 			fork->used = 1;
 			pthread_mutex_unlock(&(fork->lock));
-			write_state("Has taken a fork", phil);
+			write_state("has taken a fork", phil);
 		}
 		else
 			pthread_mutex_unlock(&(fork->lock));

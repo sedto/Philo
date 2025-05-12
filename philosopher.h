@@ -6,12 +6,13 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 22:16:22 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/10 16:33:43 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/12 11:03:41 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PHILOSOPHERS_H
-# define PHILOSOPHERS_H
+#ifndef PHILOSOPHER_H
+# define PHILOSOPHER_H
+
 # include <pthread.h>
 # include <time.h>
 # include <sys/time.h>
@@ -19,14 +20,13 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-
 typedef struct s_params
 {
-    int     		num;
-    int     		time_to_die;
-    int     		time_to_eat;
-    int     		time_to_sleep;
-    int     		meal_max;
+	int				num;
+	int				time_to_die;
+	int				time_to_eat;
+	int				time_to_sleep;
+	int				meal_max;
 	long			start_time;
 	pthread_mutex_t	console_mutex;
 	int				is_dead;
@@ -56,6 +56,7 @@ typedef struct s_phil
 
 // death.c
 int		is_dead(t_phil *phil);
+int		is_dead_params(t_params *params);
 void	*check_philos_death(void *arg);
 // forks.c
 void	take_fork(char fork_name, t_phil *phil);
@@ -75,4 +76,5 @@ void	ft_usleep(long int time_in_ms);
 void	write_state(char *str, t_phil *phil);
 int		ft_atoi(const char *str);
 long	get_timestamp(void);
+
 #endif

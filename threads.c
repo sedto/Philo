@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:25:25 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/10 16:28:32 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/12 11:26:01 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	create_threads(t_phil **philos, t_params *params)
 	while (i < params->num)
 	{
 		if (pthread_create(&((*philos)[i].thread), NULL,
-				philo_life, &((*philos)[i])))
+			philo_life, &((*philos)[i])))
 			return (0);
 		i++;
 	}

@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/08 23:32:06 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/10 16:27:48 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/12 11:18:41 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	check_philo_death(t_phil *phil, long cur_time)
 		pthread_mutex_lock(&(phil->params->m_is_dead));
 		phil->params->is_dead = 1;
 		pthread_mutex_unlock(&(phil->params->m_is_dead));
-		printf("%09ld %d died\n", cur_time, phil->pos);
+		printf("%09ld %d died\n", cur_time, phil->pos + 1);
 		pthread_mutex_unlock(&(phil->params->console_mutex));
 		dead = 1;
 	}

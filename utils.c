@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:39:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/10 16:50:17 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/12 11:28:58 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,14 @@ void	write_state(char *str, t_phil *phil)
 {
 	long	cur_time;
 
+	if (!phil || !phil->params || !str)
+		return ;
 	cur_time = get_timestamp() - phil->params->start_time;
 	pthread_mutex_lock(&(phil->params->console_mutex));
 	if (!is_dead(phil))
-		printf("%09ld %d %s\n", cur_time, phil->pos, str);
+	{
+		printf("%09ld %d %s\n", cur_time, phil->pos + 1, str);
+	}
 	pthread_mutex_unlock(&(phil->params->console_mutex));
 }
 
@@ -35,7 +39,6 @@ void	ft_usleep(long int time_in_ms)
 {
 	long int	start_time;
 
-	start_time = 0;
 	start_time = get_timestamp();
 	while ((get_timestamp() - start_time) < time_in_ms)
 		usleep(100);
@@ -50,16 +53,13 @@ int	ft_atoi(const char *str)
 	i = 0;
 	sign = 1;
 	result = 0;
-	while (str[i] == 32 || (str[i] >= 9 && str[i] <= 13))
-	{
+	while (str[i] == ' ' || str[i] == '\t' || str[i] == '\n'
+		|| str[i] == '\v' || str[i] == '\f' || str[i] == '\r')
 		i++;
-	}
 	if (str[i] == '+' || str[i] == '-')
 	{
 		if (str[i] == '-')
-		{
-			sign = -sign;
-		}
+			sign = -1;
 		i++;
 	}
 	while (str[i] >= '0' && str[i] <= '9')

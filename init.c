@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 23:18:56 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/10 16:35:50 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/12 11:29:07 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,6 @@ int	init_params(t_params *params, int argc, char **argv)
 	params->time_to_eat = ft_atoi(argv[3]);
 	params->time_to_sleep = ft_atoi(argv[4]);
 	params->meal_max = -1;
-	/* -1 mean no limit or no value */
 	if (argc > 5)
 	{
 		params->meal_max = ft_atoi(argv[5]);
