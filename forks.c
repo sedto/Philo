@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 15:06:16 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/09 17:05:40 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/10 16:27:58 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ void	take_fork(char fork_name, t_phil *phil)
 		if (fork_name == 'l')
 		{
 			taken = &(phil->l_taken);
-			fork = phil->r_fork;
+			fork = phil->l_fork;
 		}
-		phtread_mutex_lock(&(fork->lock));
+		pthread_mutex_lock(&(fork->lock));
 		if (!(*taken) && !fork->used)
 		{
 			*taken = 1;
@@ -38,6 +38,7 @@ void	take_fork(char fork_name, t_phil *phil)
 			pthread_mutex_unlock(&(fork->lock));
 	}
 }
+
 void	release_fork(char fork_name, t_phil *phil)
 {
 	int		*taken;

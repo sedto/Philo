@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/07 14:39:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/09 17:04:23 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/10 16:50:17 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,27 +17,30 @@ void	write_state(char *str, t_phil *phil)
 	long	cur_time;
 
 	cur_time = get_timestamp() - phil->params->start_time;
-	pthread_mutex_unlock(&(phil->params->console_mutex));
+	pthread_mutex_lock(&(phil->params->console_mutex));
 	if (!is_dead(phil))
 		printf("%09ld %d %s\n", cur_time, phil->pos, str);
 	pthread_mutex_unlock(&(phil->params->console_mutex));
 }
+
 long	get_timestamp(void)
 {
-	struct	timeval tv;
+	struct timeval	tv;
 
 	gettimeofday(&tv, NULL);
-	return(tv.tv_sec * 1000 + tv.tv_usec / 1000);
+	return (tv.tv_sec * 1000 + tv.tv_usec / 1000);
 }
+
 void	ft_usleep(long int time_in_ms)
 {
 	long int	start_time;
 
 	start_time = 0;
 	start_time = get_timestamp();
-	while((get_timestamp() - start_time) < time_in_ms)
+	while ((get_timestamp() - start_time) < time_in_ms)
 		usleep(100);
 }
+
 int	ft_atoi(const char *str)
 {
 	int	i;

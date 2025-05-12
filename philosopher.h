@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 22:16:22 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/09 17:10:56 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/10 16:33:43 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,7 @@
 # include <sys/time.h>
 # include <stdio.h>
 # include <stdlib.h>
-# include "42/libft/libft.h"
-# include "42/printf/ft_printf.h"
-# include "42/GNL/get_next_line.h"
+# include <unistd.h>
 
 
 typedef struct s_params
@@ -32,7 +30,7 @@ typedef struct s_params
 	long			start_time;
 	pthread_mutex_t	console_mutex;
 	int				is_dead;
-	pthread_t		m_is_dead;
+	pthread_mutex_t	m_is_dead;
 	pthread_t		death_thread;
 }	t_params;
 
