@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 22:16:22 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/12 11:03:41 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/12 17:35:23 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define PHILOSOPHER_H
 
 # include <pthread.h>
-# include <time.h>
 # include <sys/time.h>
 # include <stdio.h>
 # include <stdlib.h>
