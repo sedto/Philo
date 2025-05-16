@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosopher.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 22:16:22 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/05/12 17:35:23 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/05/16 16:21:14 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,8 @@ typedef struct s_phil
 int		is_dead(t_phil *phil);
 int		is_dead_params(t_params *params);
 void	*check_philos_death(void *arg);
+int		check_all_meals_complete(t_phil **philos, t_params *params);
+int		check_all_deaths(t_phil **philos, t_params *params, long cur_time);
 // forks.c
 void	take_fork(char fork_name, t_phil *phil);
 void	release_fork(char fork_name, t_phil *phil);
